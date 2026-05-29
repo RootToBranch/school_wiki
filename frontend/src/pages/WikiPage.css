@@ -1,0 +1,178 @@
+.wiki-page { padding: var(--space-6) var(--space-4); min-height: calc(100vh - 56px); }
+.wiki-container { max-width: 1100px; margin: 0 auto; }
+
+.wiki-breadcrumb {
+  font-size: var(--text-sm); color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+.wiki-breadcrumb a { color: var(--color-link); }
+.wiki-breadcrumb span[aria-hidden] { margin: 0 var(--space-1); }
+
+.wiki-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl); font-weight: 700;
+  color: var(--color-text); margin-bottom: var(--space-2);
+  line-height: 1.2;
+}
+.wiki-title-skeleton {
+  height: 2.2em; width: 40%; margin-bottom: var(--space-2);
+}
+.wiki-title-divider {
+  border-top: 2px solid var(--color-border);
+  margin-bottom: var(--space-4);
+}
+
+.wiki-layout { display: flex; gap: var(--space-6); }
+.wiki-main { flex: 1; min-width: 0; }
+
+/* 인포박스 */
+.wiki-infobox {
+  float: right; clear: right;
+  margin: 0 0 var(--space-4) var(--space-6);
+  width: 280px; font-size: var(--text-sm);
+  border: 1px solid var(--color-border);
+  border-collapse: collapse;
+  background: var(--color-infobox-bg);
+}
+.wiki-infobox thead th {
+  background: var(--color-infobox-header);
+  text-align: center; font-weight: 700;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+.wiki-infobox td {
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--color-border-light);
+  vertical-align: top;
+}
+.infobox-key {
+  font-weight: 600; white-space: nowrap;
+  color: var(--color-text); width: 90px;
+  background: #f0f4fa;
+}
+.infobox-val { color: var(--color-text); word-break: break-word; }
+
+/* 목차 */
+.wiki-toc {
+  background: var(--color-toc-bg);
+  border: 1px solid var(--color-toc-border);
+  display: inline-block; min-width: 200px;
+  margin-bottom: var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+}
+.wiki-toc.collapsed .toc-list { display: none; }
+.wiki-toc.collapsed .toc-toggle::before { content: '[펴기]'; }
+.wiki-toc-title {
+  font-weight: 700; width: 100%;
+  display: flex; justify-content: space-between; align-items: center;
+  background: none; border: none; cursor: pointer;
+  font-size: var(--text-sm); padding: 0; margin-bottom: var(--space-2);
+  font-family: var(--font-body);
+}
+.toc-toggle { font-weight: 400; color: var(--color-link); font-size: var(--text-xs); }
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-item { margin: 2px 0; }
+.toc-lv2 { padding-left: 0; }
+.toc-lv3 { padding-left: 1.2em; }
+.toc-item a { color: var(--color-link); text-decoration: none; }
+.toc-item a:hover { text-decoration: underline; }
+
+/* 본문 */
+.wiki-content { line-height: 1.75; }
+
+.wiki-h2 {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl); font-weight: 700;
+  border-bottom: 1px solid var(--color-border-light);
+  padding-bottom: var(--space-2);
+  margin: var(--space-8) 0 var(--space-3);
+  color: var(--color-text);
+}
+.wiki-h3 {
+  font-size: var(--text-lg); font-weight: 700;
+  margin: var(--space-6) 0 var(--space-2);
+  color: var(--color-text);
+}
+.wiki-content p { margin-bottom: var(--space-3); max-width: 80ch; }
+.wiki-content ul, .wiki-content ol {
+  padding-left: var(--space-6); margin-bottom: var(--space-3);
+}
+.wiki-content li { margin-bottom: var(--space-1); }
+.wiki-content strong { font-weight: 700; }
+.wiki-content code {
+  background: #f0f2f5; padding: 1px 5px;
+  border-radius: var(--radius-sm); font-size: 0.9em;
+}
+
+/* 표 */
+.wiki-table-wrap { overflow-x: auto; margin: var(--space-4) 0; }
+.wiki-table { border-collapse: collapse; width: 100%; font-size: var(--text-sm); }
+.wiki-table th {
+  background: var(--color-table-header);
+  border: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-3);
+  font-weight: 700; text-align: left;
+}
+.wiki-table td {
+  border: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-3);
+}
+.wiki-table tr:nth-child(even) td { background: var(--color-table-stripe); }
+
+/* 인용 */
+.wiki-quote {
+  border-left: 3px solid var(--color-border);
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-text-muted); margin: var(--space-3) 0;
+  font-style: italic;
+}
+
+/* 생성 중 */
+.wiki-pending {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-6); color: var(--color-text-muted);
+  border: 1px dashed var(--color-border); border-radius: var(--radius-md);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.pending-spinner {
+  width: 20px; height: 20px; flex-shrink: 0;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%; animation: spin 0.8s linear infinite;
+}
+
+/* 푸터 */
+.wiki-footer {
+  margin-top: var(--space-12); padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-light);
+  font-size: var(--text-sm); color: var(--color-text-muted);
+  display: flex; gap: var(--space-3); align-items: center;
+}
+.edit-link {
+  color: var(--color-link); text-decoration: none;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-link);
+  border-radius: var(--radius-sm); font-size: var(--text-sm);
+}
+.edit-link:hover { background: var(--color-link); color: white; text-decoration: none; }
+
+/* Skeleton */
+.skeleton {
+  background: linear-gradient(90deg,#eaecf0 25%,#f8f9fa 50%,#eaecf0 75%);
+  background-size:200% 100%; animation:shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes shimmer {
+  0%{background-position:-200% 0} 100%{background-position:200% 0}
+}
+.skeleton-text { height: 1em; margin-bottom: var(--space-2); }
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .wiki-infobox {
+    float: none; width: 100%; margin: 0 0 var(--space-4) 0;
+  }
+  .wiki-toc { display: block; }
+}

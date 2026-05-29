@@ -1,0 +1,10 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./db:/app/db        # SQLite 파일 영속성 유지
+    env_file:
+      - .env
+    restart: unless-stopped
